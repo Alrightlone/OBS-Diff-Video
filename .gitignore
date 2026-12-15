@@ -1,0 +1,8 @@
+runs/
+videos/
+eval/
+*.log
+__pycache__/
+*.pyc
+third_party/
+data/Train_GCC-training*

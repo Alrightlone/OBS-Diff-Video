@@ -1,0 +1,58 @@
+{
+ "A cat and a dog wearing boxing gloves, sparring in a boxing ring under bright spotlights, a referee watching from the side.": {
+  "dense": 3.627673387527466,
+  "obs_s15": 2.9237074851989746,
+  "obs_s25": 2.9738471508026123,
+  "l1_s15": 7.127813816070557,
+  "l1_s25": 22.458423614501953
+ },
+ "A corgi riding a skateboard down a busy city street at sunset, weaving between pedestrians.": {
+  "dense": 12.707937240600586,
+  "obs_s15": 12.590917587280273,
+  "obs_s25": 9.019376754760742,
+  "l1_s15": 11.609745025634766,
+  "l1_s25": 15.85313892364502
+ },
+ "A teddy bear DJing at a nightclub, spinning turntables under flashing colorful lights, a crowd of toy animals dancing below the stage.": {
+  "dense": 9.155207633972168,
+  "obs_s15": 9.546846389770508,
+  "obs_s25": 5.913595676422119,
+  "l1_s15": 23.39525032043457,
+  "l1_s25": 21.255464553833008
+ },
+ "A panda in a basketball jersey dunking a basketball into a hoop on an outdoor court, the net swinging.": {
+  "dense": 2.11726713180542,
+  "obs_s15": 1.9971987009048462,
+  "obs_s25": 0.9855812191963196,
+  "l1_s15": 12.919069290161133,
+  "l1_s25": 57.50225830078125
+ },
+ "A close-up of a hummingbird hovering in front of a red flower, its wings blurring as it drinks nectar.": {
+  "dense": 5.010437965393066,
+  "obs_s15": 3.105710506439209,
+  "obs_s25": 1.8494560718536377,
+  "l1_s15": 3.8659939765930176,
+  "l1_s25": 29.463287353515625
+ },
+ "A tiny robot chef flipping pancakes in a futuristic kitchen, flour dust floating in the air.": {
+  "dense": 1.2986714839935303,
+  "obs_s15": 2.2784276008605957,
+  "obs_s25": 1.3560893535614014,
+  "l1_s15": 12.100964546203613,
+  "l1_s25": 57.3951416015625
+ },
+ "A line of penguins sliding one by one down a snowy hill and splashing into the ocean.": {
+  "dense": 5.752101898193359,
+  "obs_s15": 3.7389919757843018,
+  "obs_s25": 3.2325546741485596,
+  "l1_s15": 7.336924076080322,
+  "l1_s25": 20.824201583862305
+ },
+ "An astronaut playing an electric guitar while floating weightlessly inside a space station, cables drifting around him.": {
+  "dense": 6.550341606140137,
+  "obs_s15": 5.870689392089844,
+  "obs_s25": 5.414910316467285,
+  "l1_s15": 21.31893539428711,
+  "l1_s25": 22.751501083374023
+ }
+}

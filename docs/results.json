@@ -1,0 +1,110 @@
+{
+ "model": "Wan2.1-T2V-1.3B-Diffusers",
+ "settings": {
+  "height": 480,
+  "width": 832,
+  "num_frames": 81,
+  "fps": 16,
+  "num_inference_steps": 50,
+  "guidance_scale": 5.0,
+  "samples_per_prompt": 5,
+  "prompt_sets": {
+   "sc_dd_ms": 72,
+   "aq_iq": 93,
+   "bc": 86
+  },
+  "hardware": "NVIDIA H20 (single GPU per video)"
+ },
+ "configs": {
+  "dense": {
+   "method": "dense",
+   "sparsity": 0.0,
+   "macs_reduction": 0.0,
+   "params_reduction": 0.0,
+   "params_pruned": null,
+   "seconds_per_video_median": 341.7,
+   "n_videos": 1255,
+   "avg_bitrate_mb": 0.83,
+   "vbench": {
+    "subject_consistency": 0.9445,
+    "background_consistency": 0.9647,
+    "motion_smoothness": 0.9808,
+    "dynamic_degree": 0.6222,
+    "aesthetic_quality": 0.6135,
+    "imaging_quality": 0.6819
+   }
+  },
+  "l1_s25": {
+   "method": "L1",
+   "sparsity": 0.25,
+   "macs_reduction": 0.23764508662958805,
+   "params_reduction": 0.19545752323049637,
+   "params_pruned": 1141643200,
+   "seconds_per_video_median": 268.9,
+   "n_videos": 1255,
+   "avg_bitrate_mb": 3.99,
+   "vbench": {
+    "subject_consistency": 0.9108,
+    "background_consistency": 0.9554,
+    "motion_smoothness": 0.9273,
+    "dynamic_degree": 1.0,
+    "aesthetic_quality": 0.2413,
+    "imaging_quality": 0.5411
+   }
+  },
+  "obs_s25": {
+   "method": "OBS-Diff",
+   "sparsity": 0.25,
+   "macs_reduction": 0.23764508662958805,
+   "params_reduction": 0.19545752323049637,
+   "params_pruned": 1141643200,
+   "seconds_per_video_median": 268.8,
+   "n_videos": 1255,
+   "avg_bitrate_mb": 0.66,
+   "vbench": {
+    "subject_consistency": 0.9621,
+    "background_consistency": 0.9786,
+    "motion_smoothness": 0.9913,
+    "dynamic_degree": 0.3417,
+    "aesthetic_quality": 0.523,
+    "imaging_quality": 0.6808
+   }
+  },
+  "l1_s15": {
+   "method": "L1",
+   "sparsity": 0.15,
+   "macs_reduction": 0.1552435326024585,
+   "params_reduction": 0.12060306267075449,
+   "params_pruned": 1247861440,
+   "seconds_per_video_median": 291.9,
+   "n_videos": 1255,
+   "avg_bitrate_mb": 3.96,
+   "vbench": {
+    "subject_consistency": 0.9,
+    "background_consistency": 0.9675,
+    "motion_smoothness": 0.9417,
+    "dynamic_degree": 0.9222,
+    "aesthetic_quality": 0.2695,
+    "imaging_quality": 0.4592
+   }
+  },
+  "obs_s15": {
+   "method": "OBS-Diff",
+   "sparsity": 0.15,
+   "macs_reduction": 0.1552435326024585,
+   "params_reduction": 0.12060306267075449,
+   "params_pruned": 1247861440,
+   "seconds_per_video_median": 291.9,
+   "n_videos": 1255,
+   "avg_bitrate_mb": 0.68,
+   "vbench": {
+    "subject_consistency": 0.9617,
+    "background_consistency": 0.9749,
+    "motion_smoothness": 0.9885,
+    "dynamic_degree": 0.3861,
+    "aesthetic_quality": 0.5727,
+    "imaging_quality": 0.6889
+   }
+  }
+ }
+}
