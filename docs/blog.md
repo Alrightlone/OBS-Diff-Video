@@ -51,17 +51,29 @@ and 86 disjoint prompts for background consistency.
 
 ## Results
 
-| Method | Sparsity | MACs ↓ | Params ↓ | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Dense | — | — | — | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
-| L1 | 25% | 23.8% | 19.5% | **268.9** | 0.9108 | 0.9554 | 0.9273 | 1.0000 | 0.2413 | 0.5411 |
-| **OBS-Diff** | 25% | 23.8% | 19.5% | **268.8** | **0.9621** | **0.9786** | **0.9913** | 0.3417 | **0.5230** | **0.6808** |
-| L1 | 15% | 15.5% | 12.1% | 291.9 | 0.9000 | 0.9675 | 0.9417 | 0.9222 | 0.2695 | 0.4592 |
-| **OBS-Diff** | 15% | 15.5% | 12.1% | 291.9 | **0.9617** | 0.9749 | 0.9885 | 0.3861 | **0.5727** | **0.6889** |
+Wan2.1-T2V-1.3B · 480p · 81 frames · 50 steps · CFG 5 · VBench, 5 samples per prompt (1,255 videos
+per config) · single NVIDIA H20.
+
+#### 15% sparsity — 15.5% MACs ↓ · 12.1% parameters ↓ · 1.17× faster
+
+| Method | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
+| L1 | 291.9 | 0.9000 | 0.9675 | 0.9417 | 0.9222 | 0.2695 | 0.4592 |
+| **OBS-Diff** | 291.9 | **0.9617** | **0.9749** | **0.9885** | 0.3861 | **0.5727** | **0.6889** |
+
+#### 25% sparsity — 23.8% MACs ↓ · 19.5% parameters ↓ · 1.27× faster
+
+| Method | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
+| L1 | 268.9 | 0.9108 | 0.9554 | 0.9273 | 1.0000 | 0.2413 | 0.5411 |
+| **OBS-Diff** | 268.8 | **0.9621** | **0.9786** | **0.9913** | 0.3417 | **0.5230** | **0.6808** |
 
 *SC: subject consistency · BC: background consistency · MS: motion smoothness · DD: dynamic
 degree · AQ: aesthetic quality · IQ: imaging quality. Times are per-video wall-clock on a single
-NVIDIA H20. DD is deliberately shown without an improvement arrow — see below.*
+NVIDIA H20. **Bold** marks the better of the two pruning methods; Dense is the unpruned reference.
+DD is deliberately shown without an improvement arrow — see below.*
 
 At 15%, four of six dimensions are flat or better (aesthetic quality is down 6.7%) and the model is
 17% faster. At 25% you get 27% more speed and additionally pay 14.8% of aesthetic quality.
@@ -117,7 +129,7 @@ compressible structure. Aesthetic quality agrees (−61%), imaging quality agree
 smoothness — which measures temporal coherence directly — also drops (−5.5%), so even the "extra
 motion" is bad motion.
 
-This is why the table reports DD without an arrow. Higher is normally better; here it isn't.
+This is why the tables report DD without an arrow. Higher is normally better; here it isn't.
 
 ---
 
@@ -177,7 +189,7 @@ heads are the only thing still being computed that doesn't have to be.
   both OBS-Diff configurations drop the requested cat-vs-dog match and generate people standing in a
   room, while remaining sharp and static enough to score well on consistency and imaging quality.
   The drift is milder at 15% but it is present at both sparsities. The six VBench dimensions capture
-  subject consistency, not prompt adherence — treat the table as measuring *degradation under
+  subject consistency, not prompt adherence — treat the tables as measuring *degradation under
   compression*, not *faithfulness*. A prompt-following benchmark would be the right next test.
 - **25% is past the comfortable point** on the metrics we do measure: aesthetic quality −15%.
 - **Not finetuned.** These are one-shot results; a short recovery finetune would likely buy back

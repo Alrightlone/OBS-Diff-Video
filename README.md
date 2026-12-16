@@ -18,6 +18,15 @@
   Numbers on the right are mean frame-to-frame luminance change.</sub></em>
 </p>
 
+<p align="center">
+  <a href="#what-we-found">What we found</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#more-examples">Examples</a> ·
+  <a href="#use-the-released-checkpoints">Use the weights</a> ·
+  <a href="#prune-it-yourself">Prune it yourself</a> ·
+  <a href="docs/blog.md">Blog</a>
+</p>
+
 ---
 
 This is the video extension of **OBS-Diff**, the one-shot pruning method for diffusion models
@@ -32,7 +41,7 @@ the *contrast* between the two.
 
 ## What we found
 
-1. **Pruning a video model does not degrade it uniformly — it takes the motion first.** At 24%
+1. **Pruning a video model does not degrade it uniformly — it takes the motion first.** At 25%
    sparsity, subject consistency, background consistency, motion smoothness and imaging quality all
    stay at or above the dense model, while **dynamic degree falls 45%**. Every frame still looks
    right; the clip just stops moving. A per-frame evaluation would call this "almost lossless".
@@ -49,17 +58,26 @@ the *contrast* between the two.
 Wan2.1-T2V-1.3B · 480p · 81 frames · 50 steps · CFG 5 · VBench, 5 samples per prompt (1,255 videos
 per config) · single NVIDIA H20.
 
-| Method | Sparsity | MACs ↓ | Params ↓ | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Dense | — | — | — | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
-| L1 | 25% | 23.8% | 19.5% | **268.9** | 0.9108 | 0.9554 | 0.9273 | 1.0000 | 0.2413 | 0.5411 |
-| **OBS-Diff** | 25% | 23.8% | 19.5% | **268.8** | **0.9621** | **0.9786** | **0.9913** | 0.3417 | **0.5230** | **0.6808** |
-| L1 | 15% | 15.5% | 12.1% | 291.9 | 0.9000 | 0.9675 | 0.9417 | 0.9222 | 0.2695 | 0.4592 |
-| **OBS-Diff** | 15% | 15.5% | 12.1% | 291.9 | **0.9617** | 0.9749 | 0.9885 | 0.3861 | **0.5727** | **0.6889** |
+#### 15% sparsity — 15.5% MACs ↓ · 12.1% parameters ↓ · 1.17× faster
+
+| Method | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
+| L1 | 291.9 | 0.9000 | 0.9675 | 0.9417 | 0.9222 | 0.2695 | 0.4592 |
+| **OBS-Diff** | 291.9 | **0.9617** | **0.9749** | **0.9885** | 0.3861 | **0.5727** | **0.6889** |
+
+#### 25% sparsity — 23.8% MACs ↓ · 19.5% parameters ↓ · 1.27× faster
+
+| Method | Time (s) ↓ | SC ↑ | BC ↑ | MS ↑ | DD | AQ ↑ | IQ ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 341.7 | 0.9445 | 0.9647 | 0.9808 | 0.6222 | 0.6135 | 0.6819 |
+| L1 | 268.9 | 0.9108 | 0.9554 | 0.9273 | 1.0000 | 0.2413 | 0.5411 |
+| **OBS-Diff** | 268.8 | **0.9621** | **0.9786** | **0.9913** | 0.3417 | **0.5230** | **0.6808** |
 
 <sub>SC / BC / MS / DD / AQ / IQ = subject consistency, background consistency, motion smoothness,
-dynamic degree, aesthetic quality, imaging quality. **DD is shown without an improvement arrow on
-purpose** — higher is normally better, but here it is inflated by noise (see finding 2).</sub>
+dynamic degree, aesthetic quality, imaging quality. **Bold** marks the better of the two pruning
+methods; Dense is the unpruned reference. **DD is shown without an improvement arrow on purpose** —
+higher is normally better, but here it is inflated by noise (see finding 2).</sub>
 
 ## More examples
 
@@ -161,7 +179,7 @@ Calibration settings (all defaults): 100 GCC3M captions from `data/calib/`, the 
 `percdamp=0.01`, error compensation on. Cost: **3.5 h wall-clock on 8 GPUs** (~28 GPU-hours),
 paid once.
 
-Reproduce the table by adding the VBench prompt sets and evaluating:
+Reproduce the tables by adding the VBench prompt sets and evaluating:
 
 ```bash
 # 165 prompts for SC/DD/AQ/IQ; 86 disjoint prompts for BC; MS reuses the SC/DD videos
