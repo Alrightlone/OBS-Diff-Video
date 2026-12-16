@@ -135,6 +135,9 @@ coherent structure at all, and what's left is the residual high-frequency energy
 Neither failure is visible in a single frame. That's the practical takeaway: **for video
 compression, report a motion-aware dimension, and check bitrate.** Both are cheap.
 
+The clips are in the repository under `videos/` — one folder per configuration, same filenames across
+folders, so `videos/dense/panda.mp4` and `videos/obs_s25/panda.mp4` are a direct comparison.
+
 ---
 
 ## Using the checkpoints
