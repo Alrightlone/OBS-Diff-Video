@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 third_party/
 data/Train_GCC-training*
+
+docs/preview/
